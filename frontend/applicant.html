@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillProof - Developer Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  
+</head>
+<body>
+  <div class="bg-animated"></div>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="left-menu">
+      <div class="logo-area">
+        <h1 class="gradient-text"><i data-lucide="zap"></i> SkillProof</h1>
+        <div style="margin-top:4px;"><span class="little-tag role-tag">Developer</span></div>
+      </div>
+      <nav class="menu-nav">
+        <button class="menu-btn selected" onclick="showSection('profile')"><span class="btn-icon"><i data-lucide="user"></i></span> Profile</button>
+        <button class="menu-btn" onclick="showSection('projects')"><span class="btn-icon"><i data-lucide="folder"></i></span> My Projects</button>
+        <button class="menu-btn" onclick="showSection('upload')"><span class="btn-icon"><i data-lucide="upload-cloud"></i></span> Upload Project</button>
+        <button class="menu-btn" onclick="showSection('skills')"><span class="btn-icon"><i data-lucide="settings"></i></span> Skills</button>
+        <button class="menu-btn" onclick="showSection('applications')"><span class="btn-icon"><i data-lucide="file-text"></i></span> Applications</button>
+        <button class="menu-btn" onclick="window.location.href='jobs.html'"><span class="btn-icon"><i data-lucide="briefcase"></i></span> Browse Jobs</button>
+      </nav>
+      <div class="menu-bottom">
+        <div class="user-details">
+          <div class="user-pic" id="userAvatarSmall">?</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600;" id="sidebarName">Loading...</div>
+            <div style="font-size:.75rem;color:var(--text-muted);" id="sidebarEmail"></div>
+          </div>
+        </div>
+        <button class="my-button clear-btn small-btn wide-btn" style="margin-top:var(--sp-3);" onclick="doLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-part">
+
+      <!-- PROFILE SECTION -->
+      <section id="section-profile" class="inside-page" style="display:none;">
+        <div class="top-section">
+          <div class="box-title">
+            <h2>My Profile</h2>
+            <p>Your AI-powered hiring profile</p>
+          </div>
+        </div>
+        <div class="middle-part" id="profileSection">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="section-projects" class="inside-page" style="display:none;">
+        <div class="top-section spread-out">
+          <div class="box-title">
+            <h2>My Projects</h2>
+            <p>AI-analyzed projects with GitHub verification</p>
+          </div>
+          <button class="my-button main-btn" onclick="showSection('upload')">+ Upload New</button>
+        </div>
+        <div class="middle-part">
+          <div id="projectList">
+            <div class="nothing-here">
+              <div class="nothing-icon">📁</div>
+              <h3>No projects analyzed yet</h3>
+              <p>Upload a ZIP of your project to get AI analysis and GitHub verification</p>
+              <button class="my-button main-btn" style="margin-top:var(--sp-4);" onclick="showSection('upload')">Upload Project</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UPLOAD SECTION -->
+      <section id="section-upload" class="inside-page" style="display:none;">
+        <div class="top-section">
+          <div class="box-title">
+            <h2>Upload Project</h2>
+            <p>ZIP analyzed by AI • File deleted immediately • No permanent storage</p>
+          </div>
+        </div>
+        <div class="middle-part">
+          <div class="white-box" style="max-width:640px;">
+            <form id="uploadForm">
+              <div style="display:flex;flex-direction:column;gap:var(--sp-5);">
+                <div class="input-row">
+                  <label class="label-text">Project Name</label>
+                  <input id="uploadName" type="text" class="input-field" placeholder="e.g. E-Commerce Platform" required />
+                </div>
+                <div class="input-row">
+                  <label class="label-text">GitHub Repository URL</label>
+                  <input id="uploadGithub" type="url" class="input-field" placeholder="https://github.com/username/repo" required />
+                </div>
+                <div class="input-row">
+                  <label class="label-text">Project ZIP File</label>
+                  <div class="drop-area" id="fileDrop" onclick="document.getElementById('fileInput').click()">
+                    <div class="drop-icon"><i data-lucide="package" class="big-icon"></i></div>
+                    <div id="fileDropText">
+                      <strong>Click to select</strong> or drag & drop<br/>
+                      <span style="color:var(--text-muted);font-size:.82rem;">ZIP files only · Max 10 MB</span>
+                    </div>
+                    <input type="file" id="fileInput" accept=".zip" required />
+                  </div>
+                </div>
+                <div id="uploadProgress" style="display:none;">
+                  <div style="margin-bottom:var(--sp-2);font-size:.85rem;color:var(--text-secondary);" id="uploadStatus">Analyzing...</div>
+                  <div class="loading-line"><div class="blue-fill" id="progressFill" style="width:0%"></div></div>
+                </div>
+                <button type="submit" id="uploadBtn" class="my-button main-btn big-btn"><i data-lucide="rocket"></i> Analyze Project</button>
+              </div>
+            </form>
+          </div>
+          <!-- Info boxes -->
+          <div style="max-width:640px;margin-top:var(--sp-6);">
+            <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);border-radius:var(--r-md);padding:var(--sp-4);">
+              <div style="font-size:.85rem;color:#10b981;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;"><i data-lucide="lock" style="width:16px;height:16px;"></i> Privacy Guarantee</div>
+              <div style="font-size:.82rem;color:var(--text-muted);">Your ZIP is analyzed and immediately deleted. We only store the extracted insights - no source code is ever permanently stored.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="section-skills" class="inside-page" style="display:none;">
+        <div class="top-section">
+          <div class="box-title">
+            <h2>Skills & Profile</h2>
+            <p>Manage your skills and GitHub profile</p>
+          </div>
+        </div>
+        <div class="middle-part">
+          <div class="two-columns" style="max-width:900px;">
+            <!-- GitHub Profile -->
+            <div class="white-box">
+              <h3 style="margin-bottom:var(--sp-4);display:flex;align-items:center;gap:8px;"><i data-lucide="git-branch"></i> GitHub Profile</h3>
+              <div class="input-row" style="margin-bottom:var(--sp-4);">
+                <label class="label-text">GitHub Username</label>
+                <input id="githubInput" type="text" class="input-field" placeholder="your-github-username" />
+              </div>
+              <div class="input-row" style="margin-bottom:var(--sp-4);">
+                <label class="label-text">Bio</label>
+                <textarea id="bioInput" class="big-input" placeholder="Tell recruiters about yourself"></textarea>
+              </div>
+              <button class="my-button main-btn wide-btn" id="saveProfileBtn" onclick="saveProfile()">Save Profile</button>
+            </div>
+
+            <!-- Add Skills -->
+            <div class="white-box">
+              <h3 style="margin-bottom:var(--sp-4);display:flex;align-items:center;gap:8px;"><i data-lucide="settings"></i> Add Skills Manually</h3>
+              <div class="skill-adder" style="margin-bottom:var(--sp-4);">
+                <input id="newSkillInput" type="text" class="input-field" placeholder="e.g. React, Python..." />
+                <button class="my-button gray-btn" onclick="addSkillManual()">+ Add</button>
+              </div>
+              <div id="manualSkillsList" class="tag-list" style="min-height:40px;"></div>
+              <div class="line-break"></div>
+              <div class="title-text">All Your Skills</div>
+              <div id="allSkillsList" class="tag-list">
+                <span style="color:var(--text-muted);font-size:.85rem;">No skills yet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATIONS SECTION -->
+      <section id="section-applications" class="inside-page" style="display:none;">
+        <div class="top-section">
+          <div class="box-title">
+            <h2>My Applications</h2>
+            <p>Track your job application matches</p>
+          </div>
+        </div>
+        <div class="middle-part">
+          <div id="applicationList">
+            <div class="nothing-here">
+              <div class="nothing-icon"><i data-lucide="file-text"></i></div>
+              <h3>No applications yet</h3>
+              <button class="my-button main-btn" style="margin-top:var(--sp-4);" onclick="window.location.href='jobs.html'">Browse Jobs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="popup-bg" id="projectModal">
+    <div class="popup-window">
+      <div class="popup-top">
+        <h3 id="modalProjectName">Project Details</h3>
+        <button class="close-x" onclick="closeModal('projectModal')">✕</button>
+      </div>
+      <div id="modalProjectContent" class="popup-inside"></div>
+    </div>
+  </div>
+
+  <!-- Experience Modal -->
+  <div class="popup-bg" id="experienceModal">
+    <div class="popup-window">
+      <div class="popup-top">
+        <h3>Add Experience</h3>
+        <button class="close-x" onclick="closeModal('experienceModal')">✕</button>
+      </div>
+      <div class="popup-inside" style="padding: 24px;">
+        <form id="experienceForm" onsubmit="window.saveExperience(event)">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="input-row"><label class="label-text">Job Title</label><input name="title" type="text" class="input-field" placeholder="e.g. Software Engineer" required /></div>
+            <div class="input-row"><label class="label-text">Company</label><input name="company" type="text" class="input-field" placeholder="e.g. Google" required /></div>
+            <div class="input-row"><label class="label-text">Location</label><input name="location" type="text" class="input-field" placeholder="e.g. Remote / New York" /></div>
+            <div class="input-row"><label class="label-text">Start Date</label><input name="start_date" type="date" class="input-field" required /></div>
+            <div class="input-row"><label class="label-text">End Date</label><input name="end_date" type="date" class="input-field" /></div>
+          </div>
+          <div class="input-row" style="margin-top:16px;"><label class="label-text">Description</label><textarea name="description" class="big-input" rows="3" placeholder="Describe your key achievements and responsibilities..."></textarea></div>
+          <button type="submit" class="my-button main-btn wide-btn" style="margin-top:20px;">Save Experience</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certification Modal -->
+  <div class="popup-bg" id="certificationModal">
+    <div class="popup-window">
+      <div class="popup-top">
+        <h3>Add Certification</h3>
+        <button class="close-x" onclick="closeModal('certificationModal')">✕</button>
+      </div>
+      <div class="popup-inside" style="padding: 24px;">
+        <form id="certificationForm" onsubmit="window.saveCertification(event)">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="input-row"><label class="label-text">Certification Name</label><input name="name" type="text" class="input-field" placeholder="e.g. AWS Certified Solutions Architect" required /></div>
+            <div class="input-row"><label class="label-text">Issuing Org</label><input name="issuing_organization" type="text" class="input-field" placeholder="e.g. Amazon Web Services" required /></div>
+            <div class="input-row"><label class="label-text">Issue Date</label><input name="issue_date" type="date" class="input-field" required /></div>
+            <div class="input-row"><label class="label-text">Expiration Date</label><input name="expiration_date" type="date" class="input-field" /></div>
+            <div class="input-row"><label class="label-text">Credential ID</label><input name="credential_id" type="text" class="input-field" placeholder="ABC-123-XYZ" /></div>
+            <div class="input-row"><label class="label-text">Credential URL</label><input name="credential_url" type="url" class="input-field" placeholder="https://verify.cert.com/..." /></div>
+          </div>
+          <button type="submit" class="my-button main-btn wide-btn" style="margin-top:20px;">Save Certification</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View All Experiences Modal -->
+  <div class="popup-bg" id="allExperiencesModal">
+    <div class="popup-window">
+      <div class="popup-top">
+        <h3>Professional Experience</h3>
+        <button class="close-x" onclick="closeModal('allExperiencesModal')">✕</button>
+      </div>
+      <div class="popup-inside" id="allExperiencesContent" style="padding: 24px; max-height: 70vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- View All Certifications Modal -->
+  <div class="popup-bg" id="allCertificationsModal">
+    <div class="popup-window">
+      <div class="popup-top">
+        <h3>Certifications & Credentials</h3>
+        <button class="close-x" onclick="closeModal('allCertificationsModal')">✕</button>
+      </div>
+      <div class="popup-inside" id="allCertificationsContent" style="padding: 24px; max-height: 70vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Skill Projects Modal (Audit Modal) -->
+  <div class="popup-bg" id="skillProjectsModal">
+    <div class="popup-window" style="max-width:600px;">
+      <div class="popup-top">
+        <h3 id="skillModalTitle">Skill Projects</h3>
+        <button class="close-x" onclick="closeModal('skillProjectsModal')">✕</button>
+      </div>
+      <div id="skillModalContent" class="popup-inside" style="padding:20px;"></div>
+    </div>
+  </div>
+
+  <div class="alert-msg" id="toast"></div>
+
+  <footer class="site-footer">
+    © 2026 <span>SkillProof</span>. All Rights Reserved. Built by Ravishan Liyanage.
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/applicant.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

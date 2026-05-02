@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillProof - Browse Jobs</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="left-menu">
+      <div class="logo-area">
+        <h1 class="gradient-text"><i data-lucide="zap"></i> SkillProof</h1>
+        <div id="roleBadgeContainer" style="margin-top:4px;"></div>
+      </div>
+      <nav class="menu-nav" id="dynamicNav">
+        <!-- Will be populated by jobs.js -->
+        <button class="menu-btn selected" onclick="location.reload()"><span class="btn-icon"><i data-lucide="briefcase"></i></span> Browse Jobs</button>
+      </nav>
+      <div class="menu-bottom">
+        <div class="user-details">
+          <div class="user-pic" id="userAvatar">?</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600;" id="sidebarName">User</div>
+            <div style="font-size:.75rem;color:var(--text-muted);" id="sidebarEmail"></div>
+          </div>
+        </div>
+        <button class="my-button clear-btn small-btn wide-btn" style="margin-top:var(--sp-3);" onclick="doLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="content-part">
+      <div class="top-header" style="margin-bottom:var(--sp-6);">
+        <div style="display:flex;align-items:center;gap:16px;flex:1;">
+          <div>
+            <h2 style="font-size:1.5rem;font-weight:800;margin:0;">Browse Jobs</h2>
+            <p style="color:var(--text-secondary);margin:0;font-size:.9rem;">Find the best roles matched to your verified skills</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <!-- Filter 1: Skills -->
+          <select class="input-field" id="skillFilter" onchange="filterJobs()" style="width:200px; height:42px;">
+            <option value="">All Skills</option>
+          </select>
+
+          <!-- Filter 2: Company Scope -->
+          <select class="input-field" id="companyScope" onchange="filterJobs()" style="width:180px; height:42px;">
+            <option value="all">All Companies</option>
+            <option value="followed">Followed Companies</option>
+          </select>
+
+          <!-- Filter 3: Job Type -->
+          <select class="input-field" id="typeFilter" onchange="filterJobs()" style="width:160px; height:42px;">
+            <option value="">All Types</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="part-time">Part Time</option>
+            <option value="full-time">Full Time</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="jobsList" class="two-columns">
+        <div class="nothing-here">
+          <div class="spinner" style="width:32px;height:32px;border-width:3px;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div class="popup-bg" id="jobModal">
+    <div class="popup-window" style="max-width:700px;">
+      <div class="popup-top">
+        <h3 id="modalJobTitle">Job Details</h3>
+        <button class="close-x" onclick="closeModal('jobModal')">✕</button>
+      </div>
+      <div id="modalJobContent" class="popup-inside"></div>
+    </div>
+  </div>
+
+  <div class="alert-msg" id="toast"></div>
+
+  <footer class="site-footer">
+    © 2026 <span>SkillProof</span>. All Rights Reserved. Built by Ravishan Liyanage.
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/jobs.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

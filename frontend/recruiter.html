@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillProof - Recruiter Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  
+</head>
+<body>
+  <div class="bg-animated"></div>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="left-menu">
+      <div class="logo-area">
+        <h1 class="gradient-text"><i data-lucide="zap"></i> SkillProof</h1>
+        <div style="margin-top:4px;"><span class="little-tag role-tag" style="background:rgba(59,130,246,0.15);color:#60a5fa;border-color:rgba(59,130,246,0.3);">Recruiter</span></div>
+      </div>
+      <nav class="menu-nav">
+        <button class="menu-btn selected" onclick="showSection('overview')"><span class="btn-icon"><i data-lucide="bar-chart-3"></i></span> Overview</button>
+        <button class="menu-btn" onclick="showSection('post')"><span class="btn-icon"><i data-lucide="plus"></i></span> Post Job</button>
+        <button class="menu-btn" onclick="showSection('jobs')"><span class="btn-icon"><i data-lucide="briefcase"></i></span> My Jobs</button>
+      </nav>
+      <div class="menu-bottom">
+        <div class="user-details">
+          <div class="user-pic" id="userAvatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">?</div>
+          <div>
+            <div style="font-size:.85rem;font-weight:600;" id="sidebarName">Loading...</div>
+            <div style="font-size:.75rem;color:var(--text-muted);" id="sidebarEmail"></div>
+          </div>
+        </div>
+        <button class="my-button clear-btn small-btn wide-btn" style="margin-top:var(--sp-3);" onclick="doLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-part">
+
+      <!-- OVERVIEW -->
+      <section id="section-overview" class="inside-page" style="display:none;">
+        <div class="top-section">
+          <div class="box-title">
+            <h2>Recruiter Dashboard</h2>
+            <p>Manage jobs and find top talent</p>
+          </div>
+        </div>
+        <div class="middle-part">
+          <!-- Company Profile Editor -->
+          <div class="white-box" style="margin-bottom:var(--sp-6);">
+            <h3 style="margin-bottom:var(--sp-4);display:flex;align-items:center;gap:8px;"><i data-lucide="building"></i> Company Profile</h3>
+            <div style="display:flex;gap:var(--sp-4);align-items:flex-start;flex-wrap:wrap;">
+              <div style="text-align:center;">
+                <div id="overviewAvatar" style="width:80px;height:80px;border-radius:12px;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:800;overflow:hidden;margin-bottom:8px;">?</div>
+                <button class="my-button clear-btn small-btn" onclick="document.getElementById('avatarUpload').click()">Change Logo</button>
+                <input type="file" id="avatarUpload" style="display:none;" accept="image/*" onchange="uploadAvatar(event)">
+              </div>
+              <div style="flex:1;min-width:250px;">
+                <div class="input-row" style="margin-bottom:var(--sp-3);">
+                  <label class="label-text">Company Name</label>
+                  <input id="profileName" type="text" class="input-field" placeholder="e.g. Acme Corp" />
+                </div>
+                <div class="input-row" style="margin-bottom:var(--sp-3);">
+                  <label class="label-text">Company Bio / Description</label>
+                  <textarea id="profileBio" class="big-input" placeholder="Tell applicants about your company's mission and culture"></textarea>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;">
+                  <button id="saveProfileBtn" class="my-button main-btn" onclick="saveProfile()">Save Profile</button>
+                  <div style="font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;">
+                    <i data-lucide="users" style="width:14px;height:14px;"></i> <span id="followerCountDisplay">0 Followers</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="three-columns" style="margin-bottom:var(--sp-8);">
+            <div class="stat-box">
+              <div class="stat-icon"><i data-lucide="briefcase" class="big-icon"></i></div>
+              <div class="stat-num gradient-text" id="statJobs">0</div>
+              <div class="stat-text">Active Jobs</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-icon"><i data-lucide="user" class="big-icon"></i></div>
+              <div class="stat-num gradient-text" id="statApplicants">0</div>
+              <div class="stat-text">Total Applicants</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-icon"><i data-lucide="shield-check" class="big-icon"></i></div>
+              <div class="stat-num gradient-text" id="statShortlisted">0</div>
+              <div class="stat-text">Shortlisted</div>
+            </div>
+          </div>
+          <div class="title-text">Recent Jobs</div>
+          <div id="overviewJobs"></div>
+        </div>
+      </section>
+
+      <!-- POST JOB -->
+      <section id="section-post" class="inside-page" style="display:none;">
+        <div class="top-section">
+          <div class="box-title">
+            <h2>Post a Job</h2>
+            <p>Find candidates matched by AI skill analysis</p>
+          </div>
+        </div>
+        <div class="middle-part">
+          <div class="white-box" style="max-width:640px;">
+            <form id="postJobForm">
+              <div style="display:flex;flex-direction:column;gap:var(--sp-4);">
+                <div class="input-row">
+                  <label class="label-text">Job Title</label>
+                  <input id="jobTitle" type="text" class="input-field" placeholder="e.g. Senior Frontend Developer" required />
+                </div>
+                <div class="input-row">
+                  <label class="label-text">Description</label>
+                  <textarea id="jobDesc" class="big-input" style="min-height:120px;" placeholder="Describe the role, responsibilities and team..." required></textarea>
+                </div>
+                <div class="two-columns">
+                  <div class="input-row">
+                    <label class="label-text">Skill Level</label>
+                    <select id="jobSkillLevel" class="input-field">
+                      <option value="beginner">Beginner</option>
+                      <option value="intermediate" selected>Intermediate</option>
+                      <option value="senior">Senior</option>
+                      <option value="expert">Expert</option>
+                    </select>
+                  </div>
+                  <div class="input-row">
+                    <label class="label-text">Job Type</label>
+                    <select id="jobType" class="input-field">
+                      <option value="full-time">Full-Time</option>
+                      <option value="part-time">Part-Time</option>
+                      <option value="hybrid">Hybrid</option>
+                      <option value="contract">Contract</option>
+                      <option value="remote">Remote</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="two-columns">
+                  <div class="input-row">
+                    <label class="label-text">Experience Level</label>
+                    <input id="jobExp" type="text" class="input-field" placeholder="e.g. 2-4 years" />
+                  </div>
+                  <div class="input-row">
+                    <label class="label-text">Location</label>
+                    <input id="jobLocation" type="text" class="input-field" placeholder="e.g. Remote / NYC" />
+                  </div>
+                </div>
+                <div class="input-row" style="max-width:300px;">
+                  <label class="label-text">Application Deadline</label>
+                  <input id="jobDeadline" type="date" class="input-field" />
+                </div>
+                <div class="input-row">
+                  <label class="label-text">Required Skills <span style="color:var(--text-muted)">(Press Enter to add)</span></label>
+                  <div class="chip-field" id="skillChipArea" onclick="document.getElementById('skillTagInput').focus()">
+                    <input id="skillTagInput" type="text" placeholder="Type a skill..." />
+                  </div>
+                </div>
+                <button type="submit" id="postJobBtn" class="my-button main-btn big-btn"><i data-lucide="rocket"></i> Post Job</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY JOBS -->
+      <section id="section-jobs" class="inside-page" style="display:none;">
+        <div class="top-section spread-out">
+          <div class="box-title">
+            <h2>My Jobs</h2>
+            <p>View applicants ranked by AI match score</p>
+          </div>
+          <button class="my-button main-btn" onclick="showSection('post')">+ Post New Job</button>
+        </div>
+        <div class="middle-part">
+          <div id="myJobsList"></div>
+        </div>
+      </section>
+
+      <!-- APPLICANTS VIEW -->
+      <section id="section-applicants" class="inside-page" style="display:none;">
+        <div class="top-section spread-out">
+          <div class="box-title">
+            <h2 id="applicantsJobTitle">Applicants</h2>
+            <p>Ranked by AI match score · Trust badges shown</p>
+          </div>
+          <button class="my-button clear-btn" onclick="showSection('jobs')">← Back to Jobs</button>
+        </div>
+        <div class="middle-part">
+          <div id="applicantsList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Applicant Detail Modal -->
+  <div class="popup-bg" id="applicantModal">
+    <div class="popup-window" style="max-width:700px;">
+      <div class="popup-top">
+        <h3 id="modalApplicantName">Applicant Profile</h3>
+        <button class="close-x" onclick="closeModal('applicantModal')">✕</button>
+      </div>
+      <div id="modalApplicantContent" class="popup-inside"></div>
+    </div>
+  </div>
+
+  <div class="alert-msg" id="toast"></div>
+
+  <footer class="site-footer">
+    © 2026 <span>SkillProof</span>. All Rights Reserved. Built by Ravishan Liyanage.
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/recruiter.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
